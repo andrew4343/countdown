@@ -1,64 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<title>Scooter Christmas Pajama Party Countdown</title>
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown to Scooter’s Christmas Pajama Party</title>
+  <style>
     body {
-        background: #0a0a0a;
-        color: #ffffff;
-        font-family: Arial, sans-serif;
-        text-align: center;
-        padding-top: 80px;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom, #ffebee, #f8bbd0);
+      color: #333;
+      padding: 50px;
     }
     h1 {
-        font-size: 42px;
-        margin-bottom: 20px;
+      font-size: 2em;
+      margin-bottom: 10px;
+      color: #b71c1c;
     }
-    h2 {
-        font-size: 28px;
-        margin-bottom: 40px;
-        color: #ff4d4d;
+    p {
+      font-size: 1.2em;
+      margin-bottom: 20px;
     }
     #countdown {
-        font-size: 60px;
-        letter-spacing: 2px;
-        font-weight: bold;
-        color: #00eaff;
+      font-size: 2.5em;
+      font-weight: bold;
+      margin-top: 30px;
+      color: #880e4f;
     }
-</style>
+    .festive {
+      font-weight: bold;
+      color: #d50000;
+    }
+  </style>
 </head>
-
 <body>
+  <h1>Scooter’s Christmas Pajama Party</h1>
+  <p>Live from Brownwood Paddock Square in The Villages, Florida</p>
+  <p class="festive">🎄 Live Stream at 3 PM | Event from 4 PM</p>
+  <p>Free Photo Booth, Hot Cocoa, Snack Vendors, and More!</p>
 
-<h1>Scooter’s Christmas Pajama Party</h1>
-<h2>Dec 20 • 3PM — LIVE IN</h2>
-<div id="countdown">Loading...</div>
+  <div id="countdown"></div>
 
-<script>
-    // Target date/time (Dec 20 at 3:00 PM Eastern Time)
-    const targetDate = new Date("December 20, 2025 15:00:00 EST").getTime();
+  <script>
+    // Set countdown to live stream at 3 PM
+    const eventDate = new Date("December 20, 2025 15:00:00").getTime();
+
+    const countdownElement = document.getElementById("countdown");
 
     function updateCountdown() {
-        const now = new Date().getTime();
-        const diff = targetDate - now;
+      const now = new Date().getTime();
+      const distance = eventDate - now;
 
-        if (diff <= 0) {
-            document.getElementById("countdown").innerHTML = "WE ARE LIVE!";
-            return;
-        }
+      if (distance < 0) {
+        countdownElement.innerHTML = "🎉 Live Stream is happening now!";
+        return;
+      }
 
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-        document.getElementById("countdown").innerHTML =
-            days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+      countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
     }
 
     setInterval(updateCountdown, 1000);
-</script>
-
+    updateCountdown();
+  </script>
 </body>
 </html>

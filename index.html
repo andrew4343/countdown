@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Scooter Christmas Pajama Party Countdown</title>
+<style>
+    body {
+        background: #0a0a0a;
+        color: #ffffff;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 80px;
+    }
+    h1 {
+        font-size: 42px;
+        margin-bottom: 20px;
+    }
+    h2 {
+        font-size: 28px;
+        margin-bottom: 40px;
+        color: #ff4d4d;
+    }
+    #countdown {
+        font-size: 60px;
+        letter-spacing: 2px;
+        font-weight: bold;
+        color: #00eaff;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Scooter’s Christmas Pajama Party</h1>
+<h2>Dec 20 • 3PM — LIVE IN</h2>
+<div id="countdown">Loading...</div>
+
+<script>
+    // Target date/time (Dec 20 at 3:00 PM Eastern Time)
+    const targetDate = new Date("December 20, 2025 15:00:00 EST").getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+            document.getElementById("countdown").innerHTML = "WE ARE LIVE!";
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+    }
+
+    setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
